@@ -1,0 +1,60 @@
+/* Shared native-select adapter. Override --select-width and color tokens per surface. */
+.ui-select {
+  --select-width: 176px;
+  --select-surface: var(--card, #fff);
+  --select-border: var(--line, #e2e2e2);
+  --select-text: var(--ink, #333);
+  --select-muted: var(--muted, #7f7f7f);
+  --select-accent: var(--accent, #3f68e2);
+  --select-highlight: var(--hover, #f2f2f2);
+  --select-inner-shadow: inset 0 4px 4px rgb(0 0 0 / 4%);
+  position: relative; display: inline-flex; box-sizing: border-box;
+  width: var(--select-width); max-width: 100%; min-width: 0; flex: 0 0 var(--select-width);
+}
+.ui-select > select, .ui-select .ui-select-trigger {
+  box-sizing: border-box; appearance: none; -webkit-appearance: none;
+  display: flex; align-items: center; width: 100%; min-height: 32px; min-width: 0;
+  padding: 5px 36px 5px 10px; border: 1px solid var(--select-border); border-radius: 6px;
+  background: var(--select-surface); box-shadow: var(--select-inner-shadow);
+  color: var(--select-text); font: inherit; font-size: 12px; font-weight: 400;
+  text-align: left; cursor: pointer;
+}
+.ui-select.is-enhanced > select {
+  position: absolute; width: 1px !important; height: 1px; min-height: 0;
+  padding: 0; opacity: 0; clip-path: inset(50%); pointer-events: none;
+}
+.ui-select .ui-select-trigger:focus:not(:focus-visible) { outline: none; }
+.ui-select .ui-select-trigger:focus-visible { outline: 2px solid var(--select-muted); outline-offset: 3px; }
+.ui-select .ui-select-trigger:hover { border-color: var(--select-muted); }
+.ui-select-arrow {
+  position: absolute; right: 8px; top: 50%;
+  transform: translateY(-50%) rotate(90deg); pointer-events: none;
+}
+body.dark .ui-select-arrow { filter: brightness(1.5); }
+.ui-select-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-select-menu {
+  position: fixed; inset: auto; margin: 0; box-sizing: border-box; padding: 0;
+  border: 1px solid var(--select-border, #e2e2e2); border-radius: 9px;
+  background: var(--select-surface, #fff); color: var(--select-text, #333);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%); overflow: hidden;
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+}
+.ui-select-options { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+.ui-select-menu[hidden] { display: none; }
+.ui-select-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-inline: 4px; padding: 4px 4px 4px 6px; border-radius: 5px; cursor: pointer; white-space: nowrap;
+}
+.ui-select-option:first-child { margin-block-start: 4px; }
+.ui-select-option:last-child { margin-block-end: 4px; }
+.ui-select-option-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ui-select-option[aria-selected="true"] { font-weight: 600; }
+.ui-select-option.is-highlighted { background: var(--select-highlight, #f2f2f2); }
+.ui-select-option[aria-disabled="true"] { opacity: .45; cursor: default; }
+.ui-select-check {
+  width: 24px; height: 24px; flex: 0 0 24px; visibility: hidden;
+  background-color: var(--select-accent, #3f68e2);
+  mask: url("../assets/smartisan/check.svg") center / contain no-repeat;
+  -webkit-mask: url("../assets/smartisan/check.svg") center / contain no-repeat;
+}
+.ui-select-option[aria-selected="true"] .ui-select-check { visibility: visible; }

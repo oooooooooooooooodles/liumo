@@ -1,0 +1,148 @@
+<!doctype html>
+<html class="newtab">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<style>
+  html.newtab:root, html.newtab body.on-start { background: #111; }
+  html.newtab { color-scheme: light; }
+</style>
+<title data-i18n="app.title">留墨</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="smartisan-settings.css"><link rel="stylesheet" href="components/select.css"></head>
+<body class="on-start">
+<div id="loadingBar" class="loading-bar" hidden><div class="loading-bar-inner"></div></div>
+<div class="top-controls">
+  <section class="stats-grid stats-top" id="stats"></section>
+  <div class="page-tabs" id="pageTabs"><button class="page-tab active" data-page="start" data-i18n="start.home">Start</button><button class="page-tab" data-page="bookmarks" data-i18n="start.bookmarks">Bookmarks</button></div>
+  <button id="settingsBtn" class="settings-corner" data-i18n-title="actions.settings" data-i18n-aria-label="actions.settings" aria-label="Settings" title="Settings"><svg class="bi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
+</div>
+<div id="translateStatus" class="translate-status" hidden></div>
+<div class="pages-viewport" id="pagesViewport">
+  <section class="page-panel start-panel" id="startPanel">
+    <div id="startWallpaper" class="wallpaper-stack" aria-hidden="true"></div>
+    <canvas id="flowArcCanvas" class="flow-arc-canvas" hidden></canvas>
+    <div class="start-content">
+      <div class="start-field">
+        <div class="start-searchbox">
+          <button id="startSearchBtn" data-i18n-title="start.focus" data-i18n-aria-label="start.focus" class="start-search-icon" aria-label="Search"><svg class="bi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button>
+          <input id="startInput" data-i18n-placeholder="start.placeholder" placeholder="Enter a URL or search…">
+          <button id="startClearBtn" class="start-clear" aria-label="Clear" hidden><svg class="bi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+          <button id="startGoBtn" data-i18n-title="start.submit" data-i18n-aria-label="start.submit" class="start-go" aria-label="Go"><svg class="bloub-svg" viewBox="-18 -18 36 36" width="48" height="48" aria-hidden="true"><path data-bloub-body d="M0 0"/><path data-bloub-eye d="M0 0"/><path data-bloub-eye d="M0 0"/></svg></button>
+        </div>
+        <div class="start-results" id="startResults" hidden></div>
+      </div>
+      <div class="recent-section">
+        <div class="recent-grid" id="recentGrid"></div>
+      </div>
+    </div>
+  </section>
+  <section class="page-panel bookmark-panel" id="bookmarkPanel">
+  <aside class="category-sidebar smartisan-settings"><div id="categories" class="category-chips results-filter"></div></aside>
+  <div id="categoryResizer" class="category-resizer" aria-hidden="true"></div>
+  <div class="app-shell">
+  <main class="home">
+    <section class="section">
+      <div class="bookmark-toolbar smartisan-settings">
+        <div class="bookmark-search">
+          <svg class="bi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <input id="search" data-i18n-placeholder="search.bookmarksPlaceholder" placeholder="Search bookmarks…">
+          <button id="searchClear" class="bookmark-search-clear" aria-label="Clear" hidden><svg class="bi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+        </div>
+        <div id="sortChips" class="category-chips results-filter"></div>
+        <div id="viewControls" class="view-controls"></div>
+      </div>
+      <div class="bookmark-scroll" id="bookmarkScroll">
+        <div id="results" class="results"></div>
+      </div>
+    </section>
+  </main>
+  </div>
+  </section>
+</div>
+<div class="settings-drawer-overlay" id="settingsOverlay">
+  <aside class="settings-drawer smartisan-settings" role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="drawer-head"><h2 data-i18n="settings.title">Settings</h2><button id="drawerClose" class="ghost" aria-label="Close"><svg class="bi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+<section class="panel" aria-labelledby="drawer-data-heading">
+<h2 id="drawer-data-heading" data-i18n="settings.data">Bookmarks</h2>
+<div class="settings-list bookmark-transfer">
+  <div class="bookmark-sync">
+    <div><strong data-i18n="settings.browserBookmarks">Sync browser bookmarks</strong>
+      <p data-i18n="settings.browserSyncHint">Use bookmarks and folders from this Chrome profile.</p>
+      <p id="browserSyncStatus" role="status" aria-live="polite"></p></div>
+    <button id="syncBrowserBookmarks" class="primary" data-i18n="settings.browserSync">Sync now</button>
+  </div>
+  <div class="settings-item settings-action-item"><span data-i18n="actions.importJson">Import bookmarks</span>
+    <button id="drawerImport" class="ghost" data-i18n="actions.import">Import</button>
+    <input id="drawerImportFile" type="file" accept=".json,application/json" hidden>
+  </div>
+  <div class="settings-item settings-action-item"><span data-i18n="actions.exportJson">Export bookmarks</span>
+    <button id="drawerExport" class="ghost" data-i18n="actions.export">Export</button>
+  </div>
+</div>
+</section>
+<section class="panel" aria-labelledby="drawer-general-heading">
+<h2 id="drawer-general-heading" data-i18n="settings.general">General</h2>
+<div class="settings-list"><label class="settings-item"><span data-i18n="settings.theme">Theme</span><select data-ui-select id="drawerTheme"><option value="dark" data-i18n="settings.theme.dark">Dark</option><option value="light" data-i18n="settings.theme.light">Light</option><option value="system" data-i18n="settings.theme.system">System</option></select></label><div class="settings-item tone-row"><span id="tone-label" data-i18n="settings.tone">Accent color</span><div id="tone-picker" role="radiogroup" aria-labelledby="tone-label"></div></div><label class="settings-item"><span data-i18n="settings.preferredLanguage">Preferred language</span><select data-ui-select id="drawerLang"><option value="zh-CN">简体中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label></div>
+</section>
+<section class="panel" aria-labelledby="drawer-translation-heading">
+<h2 id="drawer-translation-heading" data-i18n="settings.translateTarget">Bookmark title translation</h2>
+<div class="settings-list">
+  <label class="settings-item"><span data-i18n="settings.translateTargetLabel">Translation language</span><select data-ui-select id="drawerTranslateLang">
+          <option value="" data-i18n="settings.translateFollow">Follow interface language</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select></label>
+  <label class="settings-item"><span data-i18n="settings.enableTranslation">Enable translation</span>
+    <input id="drawerTranslateToggle" class="translation-switch" type="checkbox" role="switch">
+  </label>
+</div>
+</section>
+<section class="panel" aria-labelledby="drawer-background-heading">
+<h2 id="drawer-background-heading" data-i18n="settings.background">Start page background</h2>
+<div class="settings-list"><label class="settings-item"><span data-i18n="settings.bgMode">Background mode</span><select data-ui-select id="bgMode">
+          <option value="arc" data-i18n="settings.bgArc">Flow arc</option>
+          <option value="image" data-i18n="settings.bgImage">Wallpaper</option>
+        </select></label><div id="wallpaperControls" class="wallpaper-collapse" inert><div class="settings-wallpaper-content"><div class="settings-media"><div class="bg-preview" id="bgThumb">
+        <svg class="upload-placeholder" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 4h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z M5 16l4-5 3 3 3-4 4 6Z M8 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
+        <span class="upload-hint" id="uploadHint" data-i18n="settings.backgroundHint">Landscape images at least 1920px wide are recommended. The image will be compressed automatically.</span>
+        <button type="button" class="ghost upload-action" id="bgUploadBtn" aria-describedby="uploadHint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+          <span class="upload-label" data-i18n="settings.backgroundUpload">Upload image</span><span class="replace-label" data-i18n="settings.backgroundReplace">Replace image</span>
+        </button>
+      </div>
+      <div class="settings-item fit-row">
+        <div id="bgFit" role="radiogroup" aria-label="Display mode" data-i18n-aria-label="settings.wallFit">
+          <label class="fit-choice" data-i18n-title="settings.wallCover"><input type="radio" name="uploadFit" value="cover" data-i18n-aria-label="settings.wallCover" checked><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="3" opacity=".24"/><circle cx="7" cy="8.5" r="1.6"/><path d="m1 15 5-4.5a1 1 0 0 1 1.4 0l3.2 3 5.4-5.1a1 1 0 0 1 1.4 0L23 14v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3Z"/></svg></label>
+          <label class="fit-choice" data-i18n-title="settings.wallContain"><input type="radio" name="uploadFit" value="contain" data-i18n-aria-label="settings.wallContain"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="3" opacity=".24"/><rect x="6" y="4" width="12" height="16" rx="1.4" opacity=".38"/><circle cx="9.4" cy="8.2" r="1.25"/><path d="m6 15 3.1-3 2.3 2.1 3.4-4L18 14v4.6a1.4 1.4 0 0 1-1.4 1.4H7.4A1.4 1.4 0 0 1 6 18.6Z"/></svg></label>
+          <label class="fit-choice" data-i18n-title="settings.wallStretch"><input type="radio" name="uploadFit" value="fill" data-i18n-aria-label="settings.wallStretch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="3" opacity=".24"/><path d="M8.8 8.4a.75.75 0 0 0-1.25-.55L3.7 11.4a.8.8 0 0 0 0 1.2l3.85 3.55a.75.75 0 0 0 1.25-.55v-2.3h6.4v2.3a.75.75 0 0 0 1.25.55l3.85-3.55a.8.8 0 0 0 0-1.2l-3.85-3.55a.75.75 0 0 0-1.25.55v2.3H8.8Z"/></svg></label>
+          <label class="fit-choice" data-i18n-title="settings.wallCenter"><input type="radio" name="uploadFit" value="none" data-i18n-aria-label="settings.wallCenter"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="3" opacity=".24"/><rect x="6.5" y="8" width="11" height="8" rx="1.5" opacity=".42"/><circle cx="9.2" cy="10.3" r=".9"/><path d="m6.5 14.1 2.7-2.4 1.9 1.6 3-3.2 3.4 3.2v1.2a1.5 1.5 0 0 1-1.5 1.5H8a1.5 1.5 0 0 1-1.5-1.5Z"/></svg></label>
+        </div>
+        <div class="wallpaper-actions"><button id="bgDelete" class="ghost" disabled data-i18n="settings.wallDelete">Delete</button><button id="bgUse" class="primary" disabled data-i18n="settings.wallUse">Use</button></div>
+      </div>
+      <input id="bgImageFile" type="file" accept="image/*" hidden></div><label class="settings-item"><span data-i18n="settings.bingAuto">Daily auto</span><input id="bingAutoBtn" class="translation-switch" type="checkbox" role="switch"></label><div class="bing-grid" id="bingGrid"></div></div></div></div>
+</section>
+<section class="panel">
+<div class="settings-list"><button type="button" id="aboutOpen" class="about-entry" aria-haspopup="dialog" aria-controls="aboutDialog"><span data-i18n="settings.about">About</span><span aria-hidden="true">›</span></button></div>
+<dialog id="aboutDialog" class="bi-modal smartisan-settings about-dialog" aria-labelledby="about-heading">
+<header class="drawer-head"><h2 id="about-heading" data-i18n="settings.about">About</h2>
+<button type="button" id="aboutClose" class="ghost" data-i18n-aria-label="review.close" aria-label="Close" autofocus><svg class="bi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></header>
+<div class="settings-list about-card">
+  <div class="about-brand">
+    <img src="../icons/icon128.png" width="72" height="72" alt="">
+    <strong id="aboutName">留墨</strong>
+    <div class="about-version"><span data-i18n="settings.version">Version</span> <span id="aboutVersion"></span></div>
+  </div>
+  <div class="about-privacy"><strong data-i18n="settings.privacy">Privacy</strong><p data-i18n="settings.privacyBody">Liumo syncs your browser bookmarks to a local bookmark library on this device so you can browse and search them. When checking for broken links, Liumo visits the bookmarked sites. With title translation enabled, titles to translate are sent to Google Translate.</p></div>
+  <footer class="about-copyright">2026 LIYINGJIE ©️版权所有</footer>
+</div>
+</dialog></section>
+  </aside>
+</div>
+<button id="backTopBtn" class="back-top smartisan-settings" hidden aria-label="Back to top"><svg class="bi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8z"/></svg></button>
+<script type="module" src="i18n.js"></script>
+<script type="module" src="newtab.js"></script>
+<script type="module" src="components/select.js"></script><script type="module" src="about.js"></script></body>
+</html>

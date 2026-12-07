@@ -1,0 +1,10 @@
+{
+  "name": "liumo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/background-runtime.js && node --check src/app.js && node --check src/newtab.js && node --check src/common.js && node --check src/db.js && node --check src/i18n.js && node --check src/icons.js && node --check src/settings.js && node --check src/components/select.js && node --check src/popup.js && node --check src/avatar.js && node --check src/translate.js && node --check src/bloub.js && node --check src/flowarc.js"
+  }
+}

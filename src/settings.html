@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-i18n="settings.title">Settings</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="smartisan-settings.css"><link rel="stylesheet" href="components/select.css"></head>
+<body class="settings-page smartisan-settings"><main class="settings"><header class="settings-heading"><span class="settings-brand" data-i18n="app.title">留墨</span><h1 data-i18n="settings.title">Settings</h1><p class="muted" data-i18n="settings.privacyNote">Your bookmark library is stored on this device.</p></header>
+<section class="panel" aria-labelledby="data-heading">
+<h2 id="data-heading" data-i18n="settings.data">Bookmarks</h2>
+<div class="settings-list bookmark-transfer">
+  <div class="bookmark-sync">
+    <div><strong data-i18n="settings.browserBookmarks">Sync browser bookmarks</strong>
+      <p data-i18n="settings.browserSyncHint">Use bookmarks and folders from this Chrome profile.</p>
+      <p id="browserSyncStatus" role="status" aria-live="polite"></p></div>
+    <button id="syncBrowserBookmarks" class="primary" data-i18n="settings.browserSync">Sync now</button>
+  </div>
+  <div class="settings-item settings-action-item"><span data-i18n="actions.importJson">Import bookmarks</span>
+    <button id="importJson" class="ghost" data-i18n="actions.import">Import</button>
+    <input id="importFile" type="file" accept=".json,application/json" hidden>
+  </div>
+  <div class="settings-item settings-action-item"><span data-i18n="actions.exportJson">Export bookmarks</span>
+    <button id="exportJson" class="ghost" data-i18n="actions.export">Export</button>
+  </div>
+</div>
+</section>
+<section class="panel" aria-labelledby="general-heading">
+<h2 id="general-heading" data-i18n="settings.general">General</h2>
+<div class="settings-list"><label class="settings-item"><span data-i18n="settings.theme">Theme</span><select data-ui-select id="theme"><option value="dark" data-i18n="settings.theme.dark">Dark</option><option value="light" data-i18n="settings.theme.light">Light</option><option value="system" data-i18n="settings.theme.system">System</option></select></label><div class="settings-item tone-row"><span id="tone-label" data-i18n="settings.tone">Accent color</span><div id="tone-picker" role="radiogroup" aria-labelledby="tone-label"></div></div><label class="settings-item"><span data-i18n="settings.preferredLanguage">Preferred language</span><select data-ui-select id="lang"><option value="zh-CN">简体中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></label></div>
+</section>
+<section class="panel">
+<div class="settings-list"><button type="button" id="aboutOpen" class="about-entry" aria-haspopup="dialog" aria-controls="aboutDialog"><span data-i18n="settings.about">About</span><span aria-hidden="true">›</span></button></div>
+<dialog id="aboutDialog" class="bi-modal smartisan-settings about-dialog" aria-labelledby="about-heading">
+<header class="drawer-head"><h2 id="about-heading" data-i18n="settings.about">About</h2>
+<button type="button" id="aboutClose" class="ghost" data-i18n-aria-label="review.close" aria-label="Close" autofocus><svg class="bi-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></header>
+<div class="settings-list about-card">
+  <div class="about-brand">
+    <img src="../icons/icon128.png" width="72" height="72" alt="">
+    <strong id="aboutName">留墨</strong>
+    <div class="about-version"><span data-i18n="settings.version">Version</span> <span id="aboutVersion"></span></div>
+  </div>
+  <div class="about-privacy"><strong data-i18n="settings.privacy">Privacy</strong><p data-i18n="settings.privacyBody">Liumo syncs your browser bookmarks to a local bookmark library on this device so you can browse and search them. When checking for broken links, Liumo visits the bookmarked sites. With title translation enabled, titles to translate are sent to Google Translate.</p></div>
+  <footer class="about-copyright">2026 LIYINGJIE ©️版权所有</footer>
+</div>
+</dialog></section>
+<div class="settings-actions"><button id="save" class="primary" data-i18n="actions.saveSettings">Save settings</button><button id="homeBtn" class="ghost" data-i18n="settings.backHome">Back to home</button><span id="saved" class="msg" role="status" aria-live="polite"></span></div></main><script type="module" src="i18n.js"></script><script type="module" src="settings.js"></script><script type="module" src="components/select.js"></script><script type="module" src="about.js"></script></body></html>

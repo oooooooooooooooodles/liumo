@@ -1,0 +1,255 @@
+/* Figma Smartisan OS UI Kit: List 203:1548, tile 253:1286,
+   primary button 18:6, outlined button 26:13, text field 50:2379.
+   Scoped to settings; all existing interaction hooks are retained. */
+.smartisan-settings {
+  --settings-background: #f4f4f4;
+  --settings-surface: #fff;
+  --settings-border: #e2e2e2;
+  --settings-divider: #f2f2f2;
+  --settings-title: #333;
+  --settings-muted: #7f7f7f;
+  --settings-blue: var(--accent);
+  --settings-shadow: 0 3px 8px rgb(0 0 0 / 2%);
+  --settings-field-shadow: inset 0 1px 2px rgb(0 0 0 / 4%);
+  --settings-inset: 18px;
+  --settings-group-gap: 20px;
+  --settings-control-width: 152px;
+  color: var(--settings-title);
+  color-scheme: light;
+}
+body.settings-page { min-height: 100vh; background: var(--settings-background); }
+body.settings-page .settings { max-width: 640px; margin: 0 auto; padding: 36px 28px; }
+.settings-heading { padding: 0 16px 8px; }
+.settings-brand { display: block; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: var(--settings-muted); }
+.settings-page .settings h1 {
+  margin: 5px 0 10px; color: var(--settings-title); font-size: 28px;
+  font-weight: 600; letter-spacing: 0; text-shadow: 0 1px 0 rgb(255 255 255 / 65%);
+}
+.settings-heading .muted { margin: 0; color: var(--settings-muted); font-size: 13px; line-height: 1.7; }
+body .smartisan-settings .panel, body.smartisan-settings .panel {
+  padding: 0; margin: var(--settings-group-gap) 0; background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+.smartisan-settings .panel h2 { margin: 0 16px 6px; color: var(--settings-muted); font-size: 13px; line-height: 1.5; font-weight: 600; }
+.smartisan-settings .settings-list {
+  overflow: hidden; background: var(--settings-surface); border: 1px solid var(--settings-border);
+  border-radius: 10px; box-shadow: var(--settings-shadow);
+}
+.smartisan-settings .settings-item {
+  min-height: 48px; margin: 0; padding: 8px var(--settings-inset); display: grid; align-items: center;
+  grid-template-columns: minmax(0, 1fr) var(--settings-control-width); gap: 12px; font-size: 13px; font-weight: 400; color: var(--settings-title);
+}
+.settings-item > span:not(.ui-select) { min-width: 0; line-height: 1.5; }
+.settings-item > .ui-select { justify-self: end; }
+.smartisan-settings .settings-list > * + * { border-top: 1px solid var(--settings-divider); }
+.smartisan-settings .ui-select {
+  --select-width: var(--settings-control-width);
+  --select-surface: var(--settings-surface);
+  --select-border: var(--settings-border);
+  --select-text: var(--settings-title);
+  --select-muted: var(--settings-muted);
+  --select-accent: var(--settings-blue);
+  --select-highlight: var(--settings-background);
+  --select-inner-shadow: var(--settings-field-shadow);
+}
+.smartisan-settings :is(button, select):focus-visible { outline: 2px solid var(--settings-blue); outline-offset: 3px; }
+.smartisan-settings .settings-list .settings-row {
+  display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; min-height: 48px;
+  margin: 0; padding: 8px var(--settings-inset); gap: 8px;
+}
+.smartisan-settings .settings-row > button { flex: 0 0 auto; min-width: 0; }
+.smartisan-settings .settings-media { padding: 12px var(--settings-inset); }
+.smartisan-settings .settings-media .settings-row { padding: 10px 0 0; min-height: 0; }
+.smartisan-settings .settings-action-item > button { width: auto; justify-self: end; }
+.smartisan-settings .panel .settings-note { margin: 8px 16px 0; color: var(--settings-muted); font-size: 12px; line-height: 1.7; }
+body .smartisan-settings .ghost, body.smartisan-settings .ghost {
+  min-height: 30px; padding: 5px 12px; background: linear-gradient(#fff, #fafafa);
+  border: 1px solid #d3d3d3; border-radius: 5px; color: #606060; font-size: 12px; font-weight: 500;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%), 0 1px 2px rgb(0 0 0 / 3%); text-shadow: 0 1px 0 #fff;
+}
+body .smartisan-settings .ghost:hover, body.smartisan-settings .ghost:hover { border-color: #bcbcbc; filter: brightness(.98); }
+body .smartisan-settings .ghost:active, body.smartisan-settings .ghost:active { background: #ededed; box-shadow: inset 0 2px 3px rgb(0 0 0 / 7%); }
+body .smartisan-settings .primary, body.smartisan-settings .primary {
+  min-height: 32px; padding: 6px 16px; background: var(--settings-blue);
+  border: 1px solid var(--settings-blue); border-radius: 6px;
+  box-shadow: 0 4px 2px rgb(0 0 0 / 10%), inset 0 1px 0 rgb(255 255 255 / 15%);
+  color: #fff; font-size: 12px; font-weight: 600; text-shadow: 0 1px 1px rgb(0 0 0 / 12%); filter: none;
+}
+body .smartisan-settings .primary:hover, body.smartisan-settings .primary:hover { filter: brightness(1.06); }
+body .smartisan-settings .primary:active, body.smartisan-settings .primary:active { background: color-mix(in srgb, var(--settings-blue) 90%, black); border-color: var(--settings-blue); box-shadow: inset 0 2px 4px rgb(0 0 0 / 12%); }
+.smartisan-settings .settings-actions { gap: 12px; margin-top: 20px; padding: 0 2px; }
+.smartisan-settings .settings-actions .ghost { min-height: 32px; }
+.smartisan-settings .settings-actions .msg { color: var(--settings-blue); font-size: 12px; margin-left: 0; }
+.smartisan-settings .settings-privacy { padding: 12px var(--settings-inset); }
+.smartisan-settings .panel p { margin: 0; color: var(--settings-muted); font-size: 13px; line-height: 1.85; }
+.smartisan-settings .settings-information .settings-list { border: 0; background: transparent; box-shadow: none; }
+.smartisan-settings .settings-information .settings-privacy { padding: 0 16px; }
+.smartisan-settings .settings-information p { font-size: 12px; line-height: 1.7; }
+
+/* Apply the same component treatment to the new-tab settings drawer. */
+body .settings-drawer.smartisan-settings {
+  background: var(--settings-background); color: var(--settings-title); border-left: 1px solid var(--settings-border);
+  padding: 0 18px 24px; width: min(410px, 100vw);
+}
+.smartisan-settings .drawer-head {
+  position: sticky; top: 0; z-index: 2; min-height: 60px; margin: 0 -18px 12px; padding: 10px 18px;
+  background: linear-gradient(#fafafa, #ececec); border-bottom: 1px solid var(--settings-border);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 80%);
+}
+.smartisan-settings .drawer-head h2 { color: var(--settings-title); font-size: 17px; text-shadow: 0 1px 0 #fff; }
+.smartisan-settings .drawer-head .ghost { padding: 5px; min-height: 30px; }
+.settings-drawer.smartisan-settings .panel label { color: var(--settings-title); gap: 12px; }
+.settings-drawer.smartisan-settings .bg-preview { height: 96px; margin: 0; border-color: var(--settings-border); border-radius: 8px; }
+.settings-drawer.smartisan-settings .bg-preview-empty { background: var(--settings-background); color: var(--settings-muted); }
+.settings-drawer.smartisan-settings .bing-thumb { border-radius: 6px; }
+.settings-drawer.smartisan-settings .bing-grid { margin: 0; padding: 14px var(--settings-inset); gap: 8px; }
+.settings-drawer.smartisan-settings .bing-grid:empty { display: none; }
+.smartisan-settings .settings-list > .wallpaper-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  border-top: 0;
+  opacity: 1;
+  transition: grid-template-rows 220ms ease, opacity 180ms ease;
+}
+.smartisan-settings .settings-list > .wallpaper-collapse[inert] { grid-template-rows: 0fr; opacity: 0; }
+.settings-wallpaper-content { min-height: 0; overflow: hidden; }
+.settings-wallpaper-content > :first-child { border-top: 1px solid var(--settings-divider); }
+@media (prefers-reduced-motion: reduce) {
+  .smartisan-settings .settings-list > .wallpaper-collapse { transition: none; }
+}
+.settings-wallpaper-content > * + * { border-top: 1px solid var(--settings-divider); }
+.settings-drawer.smartisan-settings .settings-wallpaper-note { margin: 0; padding: 10px var(--settings-inset); font-size: 11px; line-height: 1.7; }
+.settings-drawer.smartisan-settings .bing-thumb.active { border-color: var(--settings-blue); box-shadow: 0 0 0 2px color-mix(in srgb, var(--settings-blue) 12%, transparent); }
+body .settings-drawer.smartisan-settings .settings-row .ghost.active {
+  background: var(--settings-blue); border-color: var(--settings-blue); color: #fff; text-shadow: none;
+}
+body.dark.smartisan-settings, body.dark .smartisan-settings {
+  --settings-background: #252629; --settings-surface: #303135; --settings-border: #44464c; --settings-divider: #3b3d42;
+  --settings-title: #ececef; --settings-muted: #a9aab0; --settings-blue: var(--accent);
+  --settings-shadow: 0 3px 8px rgb(0 0 0 / 8%); --settings-field-shadow: inset 0 1px 2px rgb(0 0 0 / 12%);
+  color-scheme: dark;
+}
+body.dark.settings-page { background: var(--settings-background); }
+body.dark.settings-page .settings h1 { text-shadow: 0 1px 0 #111; }
+body.dark .smartisan-settings .drawer-head { background: linear-gradient(#36373b, #2d2e32); box-shadow: 0 1px 0 rgb(255 255 255 / 4%); }
+body.dark .smartisan-settings .drawer-head h2 { text-shadow: 0 1px 0 #111; }
+body.dark.smartisan-settings .ghost, body.dark .smartisan-settings .ghost {
+  background: linear-gradient(#3d3f45, #36383d); border-color: #505259; color: #dfdfe3;
+  text-shadow: 0 1px 0 #202124; box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%), 0 1px 2px rgb(0 0 0 / 12%);
+}
+body.dark.smartisan-settings .ghost:hover, body.dark .smartisan-settings .ghost:hover { filter: brightness(1.12); border-color: #686b73; }
+body.dark.smartisan-settings .ghost:active, body.dark .smartisan-settings .ghost:active { background: #2b2d32; box-shadow: inset 0 2px 3px rgb(0 0 0 / 15%); }
+@media (max-width: 520px) {
+  body.settings-page .settings { padding: 30px 16px; }
+  .settings-heading { padding-inline: 8px; }
+  .smartisan-settings .settings-actions { flex-wrap: wrap; }
+}
+@media (max-width: 360px) {
+  .smartisan-settings .settings-item { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+
+.smartisan-settings .bookmark-sync {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px var(--settings-inset);
+}
+.bookmark-sync strong { color: var(--settings-title); font-size: 14px; }
+.smartisan-settings .bookmark-sync p { margin-top: 3px; font-size: 12px; }
+.smartisan-settings .bookmark-sync button { transition: filter .16s ease, background-color .16s ease; }
+
+.about-dialog .drawer-head { margin-bottom: 0; }
+.about-card {
+  --settings-surface: #fff;
+  --settings-title: #333;
+  --settings-muted: #666;
+  --settings-border: #e2e2e2;
+  --settings-divider: #eee;
+  margin: var(--settings-inset) 0 0;
+  color: var(--settings-title);
+  text-align: center;
+}
+.about-card > * { padding-inline: var(--settings-inset); }
+.about-brand { display: grid; justify-items: center; padding-block: 20px 16px; }
+.about-brand strong { margin-top: 8px; font-size: 17px; font-weight: 600; line-height: 1.5; }
+.about-version, .about-copyright { color: var(--settings-muted); font-size: 12px; line-height: 1.5; }
+.about-version { margin-top: 2px; font-variant-numeric: tabular-nums; }
+.about-privacy { padding-block: 14px; }
+.about-privacy strong { font-size: 13px; font-weight: 600; }
+.smartisan-settings .about-privacy p { margin: 4px auto 0; font-size: 12px; line-height: 1.7; text-wrap: pretty; }
+.about-copyright { padding-block: 12px; }
+
+.smartisan-settings .about-entry {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  min-height: 48px; padding: 8px var(--settings-inset); font-size: 13px;
+  color: var(--settings-title); background: transparent; border: 0;
+  transition: background-color .16s ease;
+}
+.smartisan-settings .about-entry:hover { background: var(--settings-background); }
+.smartisan-settings .about-entry:focus-visible { outline-offset: -3px; }
+.about-entry span[aria-hidden] { color: var(--settings-muted); font-size: 18px; }
+dialog.about-dialog { width: min(380px, calc(100vw - 32px)); max-height: 85vh; margin: auto; }
+.smartisan-settings .about-dialog .drawer-head h2 { margin: 0; color: var(--settings-title); font-size: 17px; }
+
+.smartisan-settings input.translation-switch {
+  appearance: none; justify-self: end; width: 36px; height: 22px; padding: 3px; margin: 0;
+  border: 0; border-radius: 12px; background: #c9cdd2; cursor: pointer;
+  transition: background-color .16s ease;
+}
+.translation-switch::before {
+  content: ""; display: block; width: 16px; height: 16px; border-radius: 50%;
+  background: white; transition: transform .16s ease;
+}
+.smartisan-settings input.translation-switch:checked { background: var(--settings-blue); }
+.translation-switch:checked::before { transform: translateX(14px); }
+.translation-switch:focus-visible { outline: 2px solid var(--settings-blue); outline-offset: 2px; }
+
+.settings-drawer.smartisan-settings #bgThumb {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 9; padding: 12px; text-align: center;
+}
+.upload-placeholder { display: block; width: 48px; height: 48px; flex: none; fill: var(--settings-muted); opacity: .55; }
+.upload-hint { max-width: 28em; color: var(--settings-muted); font-size: 12px; line-height: 1.5; }
+.upload-action { display: inline-flex; align-items: center; gap: 6px; }
+.upload-action svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.upload-action svg { width: 16px; height: 16px; stroke-width: 1.6; }
+.bg-preview .replace-label, .bg-preview.has-image :is(.upload-label,.upload-hint,.upload-placeholder) { display: none; }
+.bg-preview.has-image .replace-label { display: inline; }
+.settings-drawer.smartisan-settings #bgThumb.has-image { align-items: flex-end; justify-content: flex-end; }
+.smartisan-settings .settings-media .fit-row { padding-inline: 0; grid-template-columns: 1fr auto; gap: 8px; }
+#bgFit {
+  --segment: 32px;
+  position: relative; isolation: isolate; display: inline-grid;
+  grid-template-columns: repeat(4, var(--segment)); justify-self: start;
+  gap: 4px;
+}
+.smartisan-settings #bgFit .fit-choice {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 0; margin: 0; padding: 0;
+  width: var(--segment); aspect-ratio: 1; box-sizing: border-box; border-radius: 6px; background: color-mix(in srgb, var(--settings-background) 45%, var(--settings-surface)); color: var(--settings-muted); cursor: pointer;
+  transition: color 140ms ease;
+}
+.fit-choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.fit-choice svg { display: block; flex: none; width: 24px; height: 24px; fill: currentColor; pointer-events: none; }
+.smartisan-settings #bgFit .fit-choice:hover { color: var(--settings-title); }
+.smartisan-settings #bgFit .fit-choice:has(:checked) {
+  color: var(--settings-blue);
+}
+.fit-choice:has(:focus-visible) { outline: 2px solid var(--settings-blue); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .smartisan-settings #bgFit .fit-choice { transition: none; }
+}
+
+.wallpaper-actions { display: flex; align-items: center; gap: 8px; }
+
+.smartisan-settings .tone-row { display: flex; justify-content: space-between; flex-wrap: wrap; }
+#tone-picker { display: flex; gap: 5px; flex-wrap: wrap; }
+#tone-picker input {
+  appearance: none; margin: 0; padding: 0; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--tone-light); border: 3px solid var(--settings-surface); cursor: pointer;
+  transition: box-shadow 160ms ease;
+}
+body.dark #tone-picker input { background: var(--tone-dark); }
+#tone-picker input:checked { box-shadow: 0 0 0 2px var(--accent); }
+#tone-picker input:focus-visible { outline: 2px solid var(--settings-title); outline-offset: 3px; }
+body .smartisan-settings .primary, body.smartisan-settings .primary { color: var(--on-accent); text-shadow: none; }
